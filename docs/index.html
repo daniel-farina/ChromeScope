@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChromeScope - every Chrome window, grouped by profile</title>
+<meta name="description" content="A macOS menu bar utility that shows every Chrome window across Spaces as a card, grouped by profile.">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root{--bg:#f5f3ef;--fg:#2a313b;--mute:#667080;--card:#fff;--line:#e2ddd5;--accent:#4e6a8a;--btn:#2f3a4a;--btnfg:#f5f3ef}
+@media(prefers-color-scheme:dark){:root{--bg:#1c2028;--fg:#e6e3de;--mute:#97a0ad;--card:#262c36;--line:#343b47;--accent:#8fa9c4;--btn:#e6e3de;--btnfg:#1c2028}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+header.hero{text-align:center;padding:72px 0 40px}
+header.hero img.logo{width:112px;height:112px}
+h1{font-size:clamp(36px,6vw,56px);margin:16px 0 8px;letter-spacing:-.02em}
+.pitch{font-size:clamp(18px,2.4vw,22px);color:var(--mute);max-width:640px;margin:0 auto 28px}
+.btn{display:inline-block;background:var(--btn);color:var(--btnfg);padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:600;margin:4px}
+.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.shot{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.18);display:block}
+.light-only{display:block}.dark-only{display:none}
+@media(prefers-color-scheme:dark){.light-only{display:none}.dark-only{display:block}}
+section{padding:48px 0}
+h2{font-size:28px;margin:0 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mute);font-size:15.5px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+footer{padding:40px 0 64px;color:var(--mute);text-align:center;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <img class="logo" src="assets/logo.png" alt="ChromeScope logo">
+  <h1>ChromeScope</h1>
+  <p class="pitch">Every Chrome window, grouped by profile, one keystroke away. A small Mission Control for Chrome, in your menu bar.</p>
+  <a class="btn" href="https://github.com/daniel-farina/ChromeScope">View on GitHub</a>
+  <a class="btn alt" href="#install">Install</a>
+</header>
+<img class="shot dark-only" src="assets/panel-dark.png" alt="ChromeScope panel in dark mode, mock data">
+<img class="shot light-only" src="assets/panel-light.png" alt="ChromeScope panel in light mode, mock data">
+
+<section>
+<h2>What it does</h2>
+<div class="grid">
+<div class="card"><h3>Windows by profile</h3><p>Cards with previews and the active tab, across Spaces and displays, grouped by your Chrome profiles.</p></div>
+<div class="card"><h3>Keyboard first</h3><p>Press Ctrl-Option-Cmd-C, type to filter, hit Return. Exactly that window is raised.</p></div>
+<div class="card"><h3>All tabs and memory</h3><p>See every tab with its memory use, then select and close with undo.</p></div>
+<div class="card"><h3>Processes</h3><p>Chrome's processes tied to the profile, window and tab they serve where possible.</p></div>
+<div class="card"><h3>Closed, most visited, history</h3><p>Read from Chrome's local files. Optional and easy to switch off.</p></div>
+<div class="card"><h3>Calm and adaptive</h3><p>Fits any display, light and dark, with a muted menu bar icon coloured by load.</p></div>
+</div>
+</section>
+
+<section>
+<div class="two">
+<img class="shot" src="assets/tabs-all-list.png" alt="All tabs by memory, mock data">
+<img class="shot" src="assets/processes.png" alt="Processes view, mock data">
+</div>
+</section>
+
+<section id="privacy">
+<h2>Private by design</h2>
+<p>Everything stays on your Mac. There is no telemetry, no analytics and no updater. ChromeScope reads Chrome's local <code>Local State</code> (profile names and colours), session files (titles, to place windows on other Spaces), and a temporary copy of the History database for the optional views. It never reads cookies, passwords or page content, and previews live in memory only. The only network use is an opt-in connection to Chrome's own local remote debugging port.</p>
+</section>
+
+<section id="install">
+<h2>Install</h2>
+<p>Requires macOS 14+ on Apple Silicon, Google Chrome and a Swift toolchain. A first-run window guides you through Full Disk Access (to read Chrome's profile data), Accessibility and Screen Recording.</p>
+<pre>git clone https://github.com/daniel-farina/ChromeScope.git
+cd ChromeScope
+./install.sh --launch</pre>
+</section>
+
+<footer>MIT licensed. Screenshots use mock data. <a href="https://github.com/daniel-farina/ChromeScope">Source on GitHub</a></footer>
+</div>
+</body>
+</html>
